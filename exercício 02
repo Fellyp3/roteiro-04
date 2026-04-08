@@ -1,0 +1,44 @@
+using System;
+
+namespace AulaAbstrata
+{
+    public abstract class Funcionario
+    {
+        public string nome;
+
+        public abstract void CalcularSalario();
+    }
+
+    public class Gerente : Funcionario
+    {
+        public override void CalcularSalario()
+        {
+            Console.WriteLine("O salário do Gerente " + nome + " é R$ 10.000,00");
+        }
+    }
+
+    public class Programador : Funcionario
+    {
+        public override void CalcularSalario()
+        {
+            Console.WriteLine("O salário do Programador " + nome + " é R$ 5.000,00");
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Gerente g = new Gerente();
+            g.nome = "Carlos";
+
+            Programador p = new Programador();
+            p.nome = "Bia";
+
+            g.CalcularSalario();
+            p.CalcularSalario();
+
+            Console.ReadLine();
+        }
+    }
+}
