@@ -1,0 +1,54 @@
+using System;
+using System.Collections.Generic;
+
+    public class Pagamento
+    {
+        public virtual void ProcessarPagamento()
+        {
+            Console.WriteLine("Processando pagamento genérico...");
+        }
+    }
+
+    public class CartaoCredito : Pagamento
+    {
+        public override void ProcessarPagamento()
+        {
+            Console.WriteLine("Pagamento de Cartão de Crédito aprovado!");
+        }
+    }
+
+    public class BoletoBancario : Pagamento
+    {
+        public override void ProcessarPagamento()
+        {
+            Console.WriteLine("Boleto gerado. Aguardando compensação.");
+        }
+    }
+
+    public class Pix : Pagamento
+    {
+        public override void ProcessarPagamento()
+        {
+            Console.WriteLine("Pagamento via Pix recebido instantaneamente!");
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            List<Pagamento> listaPagamentos = new List<Pagamento>();
+
+            listaPagamentos.Add(new CartaoCredito());
+            listaPagamentos.Add(new BoletoBancario());
+            listaPagamentos.Add(new Pix());
+
+            foreach (Pagamento p in listaPagamentos)
+            {
+                p.ProcessarPagamento();
+            }
+
+            Console.ReadLine();
+        }
+    }
+}
